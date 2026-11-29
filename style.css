@@ -344,3 +344,33 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 /* menu centré sur ordinateur */
 @media (min-width:761px){.nav ul{margin:0 auto}.cartlink{margin-left:0}}
 @media (min-width:1100px){.nav .in{position:relative}.nav ul{position:absolute;left:50%;transform:translateX(-50%)}.cartlink{margin-left:auto}}
+/* === Accueil : « Nouveau merch » === */
+.hero.hm2{min-height:0;height:min(88vh,860px);display:block;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(70% 60% at 50% 55%,#2a0a10,var(--black) 75%)}
+.hero.hm2::before,.hero.hm2::after{display:none}
+.hm2-sun{position:absolute;z-index:0;left:50%;top:52%;width:min(64vh,620px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 45%,#ee2a38,#c3121f 70%);box-shadow:0 0 140px rgba(229,32,46,.5)}
+.hero .hm2-big{position:absolute;z-index:1;left:0;right:0;top:34%;transform:translateY(-50%);margin:0;text-align:center;font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.8;letter-spacing:-.02em;font-size:min(16.5vw,34vh);color:var(--bone);max-width:none;text-shadow:0 10px 60px rgba(0,0,0,.45);white-space:nowrap;pointer-events:none}
+.hm2-track{position:absolute;inset:0;z-index:2;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.hm2-track::-webkit-scrollbar{display:none}
+.hm2-slide{flex:0 0 100%;position:relative;scroll-snap-align:start;display:block;overflow:hidden}
+.hm2-slide img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:auto;max-width:none;filter:drop-shadow(0 20px 50px rgba(0,0,0,.6))}
+.hm2-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,231,196,.35);background:rgba(7,6,7,.55);color:var(--bone);font-size:34px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.hm2-arrow:hover{background:var(--brass);border-color:var(--brass)}
+.hm2-arrow.prev{left:max(20px,calc(50% - 680px))}.hm2-arrow.next{right:max(20px,calc(50% - 680px))}
+.hm2-dots{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px}
+.hm2-dots span{width:8px;height:8px;border-radius:50%;background:rgba(243,231,196,.35)}
+.hm2-dots span.on{background:var(--brass);width:22px;border-radius:4px}
+.hero.hm2::after{content:"";display:block;position:absolute;inset:auto 0 0 0;height:40%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,7,0),rgba(7,6,7,.92))}
+.hm2-txt{pointer-events:none;position:absolute;z-index:4;inset:auto 0 0 0;display:flex !important;align-items:flex-end;justify-content:space-between;gap:20px;padding-block:0 40px !important;flex-wrap:wrap}
+.hm2-wm{position:absolute;top:-9999px;left:-9999px}
+.hero .hm2-new{margin:0;display:grid;gap:6px;text-shadow:none;max-width:none}
+.hm2-new span{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.hm2-new b{font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(28px,4vw,54px);line-height:.95;color:var(--bone)}
+.hm2-txt .btn{font-size:18px;padding:16px 28px;pointer-events:auto}
+.hm2-row{padding:12px 0 8px}
+.hm2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hm2-grid a{position:relative;display:block;overflow:hidden;border:1px solid var(--steel);background:var(--coal);text-decoration:none}
+.hm2-grid img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.hm2-grid a:hover img{transform:scale(1.04)}
+.hm2-grid a:hover{border-color:var(--brass)}
+.hm2-grid span{position:absolute;left:12px;bottom:12px;font-family:var(--display);font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(14px,1.8vw,22px);background:var(--black);padding:6px 10px;color:var(--bone)}
+@media (max-width:760px){.hero.hm2{height:auto;min-height:0;aspect-ratio:3/4.2}.hm2-sun{width:80vw;top:44%}.hero .hm2-big{font-size:17.5vw;top:22%}.hm2-slide img{height:auto;width:128%}.hm2-slide:not(:first-child) img{width:auto;height:72%}.hm2-arrow{display:none}.hm2-txt{padding-block:0 24px !important}.hm2-txt .btn{font-size:15px;padding:13px 18px}.hm2-grid{gap:6px}.hm2-grid span{left:6px;bottom:6px;padding:4px 6px;font-size:11px}}

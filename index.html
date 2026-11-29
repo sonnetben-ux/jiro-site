@@ -12,7 +12,7 @@
 <link rel="icon" href="img/mono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261129f">
+<link rel="stylesheet" href="style.css?v=20261129i">
 </head>
 <body>
 
@@ -38,12 +38,22 @@
 <main>
 <!-- ACCUEIL -->
 <div class="view" id="v-accueil">
-  <section class="hero">
-    <img class="bg" id="hero-img" src="img/clip-hero.jpg" alt="" aria-hidden="true">
-    <span class="sun" aria-hidden="true"></span>
-    <span class="flecks" aria-hidden="true"></span>
-    <div class="in">
-      <h1><img class="wm" src="img/logo.png" alt="JIRO"></h1>
+  <section class="hero hm2">
+    <span class="hm2-sun" aria-hidden="true"></span>
+    <p class="hm2-big" aria-hidden="true">Merch</p>
+    <div class="hm2-track" id="hm2-track">
+      <a class="hm2-slide" href="#merch"><img src="img/home/trio-cut.webp" alt="" width="1600" height="1165"></a>
+      <a class="hm2-slide" href="#produit-tee-adrift-noir"><img src="img/home/slide-blason.webp" alt="" width="892" height="1300" loading="lazy"></a>
+      <a class="hm2-slide" href="#produit-tee-adrift-beige"><img src="img/home/slide-adrift.webp" alt="" width="860" height="1300" loading="lazy"></a>
+      <a class="hm2-slide" href="#produit-tote-contains-riffs"><img src="img/home/slide-tote.webp" alt="" width="856" height="1300" loading="lazy"></a>
+    </div>
+    <button class="hm2-arrow prev" type="button" aria-label="Photo précédente">‹</button>
+    <button class="hm2-arrow next" type="button" aria-label="Photo suivante">›</button>
+    <div class="hm2-dots" id="hm2-dots" aria-hidden="true"></div>
+    <div class="in hm2-txt">
+      <h1 class="hm2-wm"><img src="img/logo.png" alt="JIRO"></h1>
+      <p class="hm2-new"><span data-i18n="hm_eyebrow">Collection 2027</span><b data-i18n="hm_title">Nouveau merch</b></p>
+      <a class="btn solid" href="#merch" data-i18n="hm_cta">Voir le merch</a>
     </div>
   </section>
 
@@ -235,7 +245,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=20261129f"></script>
-<script src="app.js?v=20261129f"></script>
+<script src="data.js?v=20261129i"></script>
+<script src="app.js?v=20261129i"></script>
 </body>
 </html>

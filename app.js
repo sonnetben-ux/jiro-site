@@ -4,7 +4,7 @@ const T = {
   en: {
     mock: "Work in progress: merch photos and dates coming soon.",
     menu: "Menu", nav_home: "Home", nav_shows: "Shows", nav_contact: "Contact", nav_shop: "Merch",
-    h_merch: "Merch", all_products: "All products",
+    h_merch: "Merch", all_products: "All products", hm_eyebrow: "2027 collection", hm_title: "New merch", hm_cta: "Shop the merch",
     h_clip: "Videos", all_videos: "All videos", official_video: "Official music video", h_listen: "Listen", h_next: "Upcoming shows", all_shows: "All dates",
     live: "Live", booking_line: "Promoters, venues, festivals: get in touch from the Contact page.",
     official: "Official", see_cart: "View cart",
@@ -360,3 +360,16 @@ fetch("shop.json", { cache: "no-cache" }).then(r => r.json()).then(s => { SHOP =
     if (ref) { document.getElementById("v-merci").dataset.on = "1"; history.replaceState(null, "", location.pathname + "#merci"); thanks(ref); }
     route();
   });
+
+// Accueil : diaporama du haut (glisser, flèches, points)
+(() => {
+  const tr = document.getElementById("hm2-track"); if (!tr) return;
+  const slides = [...tr.children], dots = document.getElementById("hm2-dots");
+  slides.forEach((_, i) => { const d = el("span"); dots.append(d); });
+  const cur = () => Math.round(tr.scrollLeft / tr.clientWidth);
+  const go = i => tr.scrollTo({ left: ((i + slides.length) % slides.length) * tr.clientWidth, behavior: "smooth" });
+  const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle("on", i === cur()));
+  tr.addEventListener("scroll", () => requestAnimationFrame(paint), { passive: true }); paint();
+  document.querySelector(".hm2-arrow.prev").onclick = () => go(cur() - 1);
+  document.querySelector(".hm2-arrow.next").onclick = () => go(cur() + 1);
+})();
