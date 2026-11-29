@@ -30,13 +30,13 @@
       "img": ["img/merch/tote-contains-riffs-plat-0.jpg?v=2", "img/merch/tote-contains-riffs-plat-1.jpg?v=1", "img/merch/tote-contains-riffs-1.jpg?v=4"],
       "spec": {"fr": ["Stanley/Stella Light Tote Bag (réf. STAU773), coloris Natural Raw", "Coton bio 100 %, peigné", "Longues anses, couture renforcée en croix", "Impression à l'encre à l'eau, devant et dos"], "en": ["Stanley/Stella Light Tote Bag (ref. STAU773), Natural Raw", "100% organic combed cotton", "Long handles with reinforced cross stitching", "Water-based ink print, front and back"]},
       "d": { "fr": "Tote bag en toile écrue imprimé recto verso : la partition de « You Keep The Silence » d'un côté, « Contains Riffs » de l'autre.", "en": "Natural canvas tote bag printed on both sides: the “You Keep The Silence” sheet music on one side, “Contains Riffs” on the other." } },
-    { "id": "cd-adrift-in-silence", "fr": "Adrift in Silence", "en": "Adrift in Silence", "sub": { "fr": "CD · EP 2026", "en": "CD · EP 2026" }, "p": 12,
+    { "id": "cd-adrift-in-silence", "square": true, "fr": "Adrift in Silence", "en": "Adrift in Silence", "sub": { "fr": "CD · EP 2026", "en": "CD · EP 2026" }, "p": 12,
       "sizes": [], "soldout": [],
-      "img": ["img/merch/cd-adrift-in-silence-1.jpg?v=1", "img/merch/cd-adrift-in-silence-2.jpg?v=1"],
+      "img": ["img/merch/cd-adrift-in-silence-1.jpg?v=2", "img/merch/cd-adrift-in-silence-2.jpg?v=2"],
       "d": { "fr": "L'EP « Adrift in Silence » en CD.", "en": "The “Adrift in Silence” EP on CD." } },
-    { "id": "cd-elevate-spirit", "fr": "Elevate Spirit", "en": "Elevate Spirit", "sub": { "fr": "CD · EP 2024", "en": "CD · EP 2024" }, "p": 12,
+    { "id": "cd-elevate-spirit", "square": true, "fr": "Elevate Spirit", "en": "Elevate Spirit", "sub": { "fr": "CD · EP 2024", "en": "CD · EP 2024" }, "p": 12,
       "sizes": [], "soldout": [],
-      "img": ["img/merch/cd-elevate-spirit-1.jpg?v=1"],
+      "img": ["img/merch/cd-elevate-spirit-1.jpg?v=2"],
       "d": { "fr": "L'EP « Elevate Spirit » en CD.", "en": "The “Elevate Spirit” EP on CD." } }
   ]
 }

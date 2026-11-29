@@ -90,7 +90,7 @@ function picImg(src) { const im = document.createElement("img"); im.alt = ""; im
 
 function renderProduct(p) {
   const box = document.querySelector("#v-produit .pp"); box.textContent = "";
-  const gal = el("div", "pp-gal"); (p.img.length ? p.img : [""]).forEach((s, i) => { const f = el("div", "pic"); f.append(picImg(s)); const ft = p.fit && p.fit[i]; if (ft) { const cm = h => (h / 100).toFixed(2).replace(".", lang === "fr" ? "," : "."); const one = ([h, z]) => t("fit_one").replace("{h}", cm(h)).replace("{s}", z); f.append(el("p", "fit", ft.length > 1 ? t("fit_left") + one(ft[0]) + " · " + t("fit_right") + one(ft[1]) : t("fit_model") + one(ft[0]))); } gal.append(f); });
+  const gal = el("div", "pp-gal" + (p.square ? " sq" : "")); (p.img.length ? p.img : [""]).forEach((s, i) => { const f = el("div", "pic"); f.append(picImg(s)); const ft = p.fit && p.fit[i]; if (ft) { const cm = h => (h / 100).toFixed(2).replace(".", lang === "fr" ? "," : "."); const one = ([h, z]) => t("fit_one").replace("{h}", cm(h)).replace("{s}", z); f.append(el("p", "fit", ft.length > 1 ? t("fit_left") + one(ft[0]) + " · " + t("fit_right") + one(ft[1]) : t("fit_model") + one(ft[0]))); } gal.append(f); });
   const info = el("div", "pp-info");
   const back = el("a", "back", "← " + t("nav_shop")); back.href = "#merch";
   info.append(back, ...(p.sub ? [el("span", "eyebrow", p.sub[lang])] : []), el("h2", null, p[lang]), el("p", "pp-price", eur(p.p)), el("p", "pp-desc", p.d[lang]));
@@ -179,8 +179,10 @@ function render() {
       const pic = el("div", "pic"); pic.append(picImg(p.img[0]));
       if (isOut(p)) pic.append(el("span", "ph", t("soldout")));
       const row = el("div", "row"); row.append(el("h3", null, p[lang]), el("span", "price", eur(p.p)));
-      if (p.sub) a.append(pic, row, el("span", "sub", p.sub[lang]), el("span", "meta", p.sizes.length ? p.sizes.join(" · ") : t("onesize")));
-      else a.append(pic, row, el("span", "meta", p.sizes.length ? p.sizes.join(" · ") : t("onesize")));
+      if (p.square) a.classList.add("sq");
+      a.append(pic, row);
+      if (p.sub) a.append(el("span", "sub", p.sub[lang]));
+      if (p.sizes.length) a.append(el("span", "meta", p.sizes.join(" · ")));
       g.append(a);
     });
   });

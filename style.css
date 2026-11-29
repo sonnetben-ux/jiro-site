@@ -85,7 +85,7 @@ section.band{padding-block:72px;border-top:1px solid var(--steel)}
 
 /* shop */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-.prod{display:grid;gap:12px;text-decoration:none}
+.prod{display:grid;gap:12px;align-content:start;text-decoration:none}
 .prod .pic{aspect-ratio:4/5;max-width:100%;background:var(--coal);border:1px solid var(--steel);display:grid;place-items:center;position:relative;overflow:hidden}
 .prod .pic img{width:44%;height:auto;opacity:.9}
 .prod .pic .ph{top:10px;right:10px}
@@ -328,3 +328,4 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .pp-specs .pp-spec{margin-top:10px}
 .pp-gal .pic{position:relative}
 .pp-gal .pic .fit{position:absolute;left:10px;bottom:10px;margin:0;padding:5px 9px;background:rgba(10,8,9,.72);color:var(--bone);font-size:13px;letter-spacing:.02em;max-width:calc(100% - 20px)}
+.prod.sq .pic,.pp-gal.sq .pic{aspect-ratio:1}
