@@ -176,7 +176,7 @@ function render() {
     const n = g.dataset.products === "all" ? SHOP.products.length : +g.dataset.products;
     SHOP.products.slice(0, n).forEach(p => {
       const a = el("a", "prod"); a.href = "#produit-" + p.id;
-      const pic = el("div", "pic"); pic.append(picImg(p.img[0]));
+      const pic = el("div", "pic"); pic.append(picImg(p.img[0])); if (p.img[1]) { const b = picImg(p.img[1]); b.classList.add("alt"); pic.append(b); pic.classList.add("flip"); }
       if (isOut(p)) pic.append(el("span", "ph", t("soldout")));
       const row = el("div", "row"); row.append(el("h3", null, p[lang]), el("span", "price", eur(p.p)));
       if (p.square) a.classList.add("sq");

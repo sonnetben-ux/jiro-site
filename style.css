@@ -329,3 +329,5 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .pp-gal .pic{position:relative}
 .pp-gal .pic .fit{position:absolute;left:10px;bottom:10px;margin:0;padding:5px 9px;background:rgba(10,8,9,.72);color:var(--bone);font-size:13px;letter-spacing:.02em;max-width:calc(100% - 20px)}
 .prod.sq .pic,.pp-gal.sq .pic{aspect-ratio:1}
+.prod .pic.flip img.alt{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
+@media (hover:hover){.prod:hover .pic.flip img.alt,.prod:focus-visible .pic.flip img.alt{opacity:1}}
