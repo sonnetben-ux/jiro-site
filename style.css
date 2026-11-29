@@ -342,3 +342,5 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .soc svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .soc:hover{border-color:var(--brass);color:var(--brass)}
 @media (max-width:420px){.contact dl{padding:4px 18px}}
+.contact .lbl-mail{display:block;margin-top:6px;font-size:16px;font-weight:500;color:var(--ash);text-decoration:none;border-bottom:1px solid var(--steel);width:max-content;max-width:100%}
+.contact .lbl-mail:hover{color:var(--brass);border-color:var(--brass)}
