@@ -4,7 +4,7 @@ const T = {
   en: {
     mock: "Work in progress: merch photos and dates coming soon.",
     menu: "Menu", nav_home: "Home", nav_shows: "Shows", nav_contact: "Contact", nav_shop: "Merch",
-    h_merch: "Merch", all_products: "All products", hm_eyebrow: "2027 collection", hm_title: "New merch", hm_cta: "Shop the merch",
+    h_merch: "Merch", all_products: "All products", hm_eyebrow: "New", hm_title: "2027 collection", hm_cta: "Discover",
     h_clip: "Videos", all_videos: "All videos", official_video: "Official music video", h_listen: "Listen", h_next: "Upcoming shows", all_shows: "All dates",
     live: "Live", booking_line: "Promoters, venues, festivals: get in touch from the Contact page.",
     official: "Official", see_cart: "View cart",
