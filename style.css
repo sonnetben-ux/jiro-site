@@ -341,3 +341,6 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .soc:hover{border-color:var(--brass);color:var(--brass)}
 @media (max-width:420px){.contact dl{padding:4px 18px}}
 .contact .lbl-mail{display:block;margin-top:6px;font-size:16px;font-weight:500;color:var(--ash)}
+/* menu centré sur ordinateur */
+@media (min-width:761px){.nav ul{margin:0 auto}.cartlink{margin-left:0}}
+@media (min-width:1100px){.nav .in{position:relative}.nav ul{position:absolute;left:50%;transform:translateX(-50%)}.cartlink{margin-left:auto}}
