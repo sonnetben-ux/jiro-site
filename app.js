@@ -293,7 +293,7 @@ async function thanks(ref) {
 
 // Contact & réseaux
 const mailto = "mailto:" + LINKS.email;
-document.querySelectorAll("#mail, .mail-plain").forEach(a => { a.href = mailto; a.textContent = LINKS.email; });
+document.querySelectorAll("#mail, .mail-plain").forEach(a => { if (a.tagName === "A") a.href = mailto; a.textContent = LINKS.email; });
 const cform = document.getElementById("contact-form");
 cform.addEventListener("submit", async ev => {
   ev.preventDefault();
