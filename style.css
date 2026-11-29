@@ -331,3 +331,14 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .prod.sq .pic,.pp-gal.sq .pic{aspect-ratio:1}
 .prod .pic.flip img.alt{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
 @media (hover:hover){.prod:hover .pic.flip img.alt,.prod:focus-visible .pic.flip img.alt{opacity:1}}
+/* contact : colonne d'infos en panneau */
+.contact dl{align-content:start;gap:0;background:var(--coal);border:1px solid var(--steel);border-top:3px solid var(--brass);padding:4px 28px}
+.contact dl>div{padding:22px 0;border-bottom:1px solid var(--steel)}
+.contact dl>div:last-child{border-bottom:0}
+.contact dd a#mail{text-decoration:none;border-bottom:2px solid var(--brass);padding-bottom:2px}
+.contact dd a#mail:hover{color:var(--brass)}
+.socs{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px !important}
+.soc{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--steel);text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.04em;background:var(--black);transition:border-color .2s,color .2s}
+.soc svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soc:hover{border-color:var(--brass);color:var(--brass)}
+@media (max-width:420px){.contact dl{padding:4px 18px}}

@@ -313,7 +313,13 @@ cform.addEventListener("submit", async ev => {
   btn.disabled = false;
 });
 const soc = document.getElementById("socials");
-[["Instagram", LINKS.instagram], ["TikTok", LINKS.tiktok], ["Facebook", LINKS.facebook], ["YouTube", LINKS.youtube]].forEach(([n, u]) => { const a = el("a", null, n); ext(a, u); soc.append(a); });
+const ICO = {
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>',
+  TikTok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>',
+  Facebook: '<path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/>',
+  YouTube: '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>'
+};
+[["Instagram", LINKS.instagram], ["TikTok", LINKS.tiktok], ["Facebook", LINKS.facebook], ["YouTube", LINKS.youtube]].forEach(([n, u]) => { const a = el("a", "soc"); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; a.append(el("span", null, n)); ext(a, u); soc.append(a); });
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Navigation entre pages
