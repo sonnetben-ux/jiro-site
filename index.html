@@ -12,7 +12,7 @@
 <link rel="icon" href="img/mono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261129m">
+<link rel="stylesheet" href="style.css?v=20261130a">
 </head>
 <body>
 
@@ -110,7 +110,7 @@
       <div class="grid" data-products="all"></div>
       <div class="shopnote">
         <div><b data-i18n="s1t">Paiement sécurisé</b><span data-i18n="s1">Paiement par carte via SumUp.</span></div>
-        <div><b data-i18n="s2t">Livraison en Europe</b><span data-i18n="s2">Colissimo ou point relais Mondial Relay, expédié sous une semaine.</span></div>
+        <div><b data-i18n="s2t">Livraison en France et à l'étranger</b><span data-i18n="s2">Colissimo ou point relais Mondial Relay, expédié sous une semaine.</span></div>
         <div><b data-i18n="s3t">Retrait en concert</b><span data-i18n="s3">Commandez en ligne, récupérez au stand le soir du concert.</span></div>
       </div>
     </div>
@@ -138,6 +138,7 @@
           <ul class="lines" id="cart-lines"></ul>
           <form id="order" class="order" novalidate>
             <h3 data-i18n="o_ship">Livraison</h3>
+            <label class="dest"><span data-i18n="f_dest">Pays de livraison</span><select name="country" id="country" autocomplete="country"></select></label>
             <div class="ship" id="ship"></div>
             <p class="freeship" id="freeship"></p>
             <h3 data-i18n="o_you">Tes coordonnées</h3>
@@ -148,11 +149,11 @@
             <label><span data-i18n="f_phone">Téléphone (pour le livreur)</span><input name="phone" type="tel" autocomplete="tel"></label>
             <div class="addr" id="addr">
               <label><span data-i18n="f_addr">Adresse</span><input name="address" autocomplete="street-address"></label>
-              <div class="row3">
+              <div class="row2">
                 <label><span data-i18n="f_zip">Code postal</span><input name="zip" autocomplete="postal-code"></label>
                 <label><span data-i18n="f_city">Ville</span><input name="city" autocomplete="address-level2"></label>
-                <label><span data-i18n="f_country">Pays</span><input name="country" autocomplete="country-name" value="France"></label>
               </div>
+              <label id="other-c" hidden><span data-i18n="f_country">Pays</span><input name="country_other" autocomplete="country-name"></label>
             </div>
             <label class="relay" id="relay"><span data-i18n="f_relay">Point relais choisi (nom et ville)</span><input name="relay"><small><a href="https://www.mondialrelay.fr/trouver-le-point-relais-le-plus-proche-de-chez-moi/" target="_blank" rel="noopener" data-i18n="f_relay_find">Trouver un point relais Mondial Relay ↗</a></small></label>
             <label class="show" id="showpick"><span data-i18n="f_show">À quel concert ?</span><input name="show"></label>
@@ -248,7 +249,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=20261129m"></script>
-<script src="app.js?v=20261129m"></script>
+<script src="data.js?v=20261130a"></script>
+<script src="app.js?v=20261130a"></script>
 </body>
 </html>

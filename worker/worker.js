@@ -18,6 +18,9 @@ const ORIGINS = [
 ];
 const okOrigin = (o, env) => o === new URL(env.SITE_URL).origin || ORIGINS.includes(o) || o.startsWith("http://localhost");
 
+// Pays -> zone de port (mêmes zones que shop.json > shipping[].zone). Pays absent = "world".
+const ZONES = new Proxy({ FR: "fr", MC: "fr", AD: "fr", GB: "uk", BE: "eu", LU: "eu", CH: "eu", DE: "eu", ES: "eu", IT: "eu", NL: "eu", PT: "eu", AT: "eu", IE: "eu", DK: "eu", SE: "eu", FI: "eu", PL: "eu", CZ: "eu", SK: "eu", HU: "eu", SI: "eu", HR: "eu", RO: "eu", BG: "eu", GR: "eu", CY: "eu", MT: "eu", EE: "eu", LV: "eu", LT: "eu" }, { get: (o, k) => o[k] || "world" });
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -65,7 +68,9 @@ async function checkout(body, env) {
 
   const ship = shop.shipping.find(s => s.id === body.shipping);
   if (!ship) return [{ error: "shipping" }, 400];
-  const free = shop.freeShippingFrom > 0 && sub >= shop.freeShippingFrom * 100;
+  // Port offert seulement pour les options sans "free": false (France). Option liée à une zone : le pays doit correspondre.
+  if (ship.zone && body.country && ZONES[String(body.country)] !== ship.zone) return [{ error: "shipping_zone" }, 400];
+  const free = shop.freeShippingFrom > 0 && ship.free !== false && sub >= shop.freeShippingFrom * 100;
   const shipCents = free ? 0 : Math.round(ship.p * 100);
   const total = (sub + shipCents) / 100;
 

@@ -9,7 +9,7 @@ const T = {
     live: "Live", booking_line: "Promoters, venues, festivals: get in touch from the Contact page.",
     official: "Official", see_cart: "View cart",
     s1t: "Secure payment", s1: "Card payment through SumUp.",
-    s2t: "Shipping across Europe", s2: "Colissimo or Mondial Relay pickup point, shipped within a week.",
+    s2t: "Shipping in France and abroad", s2: "Colissimo or Mondial Relay pickup point, shipped within a week.",
     s3t: "Pick up at a show", s3: "Order online, collect at the merch stand on show night.",
     write: "Write to the band", c_mail: "Email", c_label: "Label", c_social: "Socials",
     c_text: "Booking, press, a question about an order: write to us here, we answer fast.", c_btn: "Send", f_name2: "Name", f_msg: "Message", c_ok: "Message sent, thank you! We'll get back to you soon.", c_err: "The message could not be sent. Please try again, or email us directly.",
@@ -21,9 +21,9 @@ const T = {
     o_ship: "Delivery", o_you: "Your details", o_sum: "Summary", o_sub: "Items", o_shipc: "Delivery", o_total: "Total",
     o_pay: "Pay with SumUp", o_wait: "Opening payment…",
     o_note: "Choose everything here, then pay by card on SumUp's secure page. You get a confirmation email, we ship within a week.",
-    free: "Free", free_from: "Free delivery from {x}.", free_ok: "Delivery is on us.",
+    free: "Free", free_fr: "Free delivery in France from {x}.", free_from: "Free delivery from {x}.", free_ok: "Delivery is on us.",
     f_name: "First and last name", f_email: "Email", f_phone: "Phone (for the courier)", f_addr: "Address", f_zip: "Postcode",
-    f_city: "City", f_country: "Country", f_relay: "Chosen pickup point (name and town)", f_relay_find: "Find a Mondial Relay pickup point ↗",
+    f_city: "City", f_country: "Country", f_dest: "Ship to", f_other: "Other country", f_relay: "Chosen pickup point (name and town)", f_relay_find: "Find a Mondial Relay pickup point ↗",
     f_show: "Which show?", f_note: "A word for the band (optional)",
     e_fields: "Please fill in the highlighted fields.", e_pay: "Payment could not start. Try again, or email us.",
     m_h: "Thank you!", m_p: "Your order is in. We'll get it ready and email you as soon as it ships.",
@@ -36,7 +36,7 @@ const FR = {
   listen_all: "Toutes les plateformes", details: "Détails", fit_model: "Modèle ", fit_left: "À gauche ", fit_right: "à droite ", fit_one: "{h} m, porte du {s}", all_videos: "Toutes les vidéos", official_video: "Clip officiel", tracks: "titres", cover_of: "Pochette de", onesize: "Taille unique", sizes: "Taille", qty: "Quantité",
   add: "Ajouter au panier", added: "Ajouté au panier", view_cart: "Voir le panier", pick_size: "Choisis d'abord une taille.",
   soldout: "Épuisé", remove: "Retirer", o_wait: "Ouverture du paiement…",
-  free: "Offerte", free_from: "Livraison offerte dès {x} d'articles.", free_ok: "La livraison est offerte.",
+  f_other: "Autre pays", free_fr: "Livraison offerte en France dès {x} d'articles.", free: "Offerte", free_from: "Livraison offerte dès {x} d'articles.", free_ok: "La livraison est offerte.",
   c_err: "Le message n'a pas pu partir. Réessaie, ou écris-nous directement par email.",
   e_fields: "Remplis les champs signalés.", e_pay: "Le paiement n'a pas pu démarrer. Réessaie, ou écris-nous.",
   m_fail: "Paiement non abouti", m_fail_p: "Ta carte n'a pas été débitée. Ton panier t'attend si tu veux réessayer.", m_cart: "Retour au panier"
@@ -61,6 +61,15 @@ const isOut = (p, size) => p.soldout === "all" || (size ? (p.soldout || []).incl
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("jiro-cart") || "[]"); } catch (e) {}
 let shipSel = "colissimo";
+// Pays de livraison : code, nom FR, nom EN, zone de prix (shop.json > shipping[].zone)
+const COUNTRIES = [["FR","France","France","fr"],["MC","Monaco","Monaco","fr"],["AD","Andorre","Andorra","fr"],
+  ["BE","Belgique","Belgium","eu"],["LU","Luxembourg","Luxembourg","eu"],["CH","Suisse","Switzerland","eu"],["DE","Allemagne","Germany","eu"],["ES","Espagne","Spain","eu"],["IT","Italie","Italy","eu"],["NL","Pays-Bas","Netherlands","eu"],["PT","Portugal","Portugal","eu"],["AT","Autriche","Austria","eu"],["IE","Irlande","Ireland","eu"],["DK","Danemark","Denmark","eu"],["SE","Suède","Sweden","eu"],["FI","Finlande","Finland","eu"],["PL","Pologne","Poland","eu"],["CZ","Tchéquie","Czechia","eu"],["SK","Slovaquie","Slovakia","eu"],["HU","Hongrie","Hungary","eu"],["SI","Slovénie","Slovenia","eu"],["HR","Croatie","Croatia","eu"],["RO","Roumanie","Romania","eu"],["BG","Bulgarie","Bulgaria","eu"],["GR","Grèce","Greece","eu"],["CY","Chypre","Cyprus","eu"],["MT","Malte","Malta","eu"],["EE","Estonie","Estonia","eu"],["LV","Lettonie","Latvia","eu"],["LT","Lituanie","Lithuania","eu"],
+  ["GB","Royaume-Uni","United Kingdom","uk"],
+  ["US","États-Unis","United States","world"],["CA","Canada","Canada","world"],["NO","Norvège","Norway","world"],["AU","Australie","Australia","world"],["JP","Japon","Japan","world"],["ZZ",null,null,"world"]];
+let country = "FR";
+const zoneOf = c => (COUNTRIES.find(x => x[0] === c) || [, , , "world"])[3];
+const shipOpts = () => SHOP.shipping.filter(s => !s.zone || s.zone === zoneOf(country));
+const isFree = (s, sub) => SHOP.freeShippingFrom > 0 && s.free !== false && sub >= SHOP.freeShippingFrom;
 function saveCart() { try { localStorage.setItem("jiro-cart", JSON.stringify(cart)); } catch (e) {} updateCount(); }
 function updateCount() { const n = cart.reduce((a, l) => a + l.qty, 0); const b = document.getElementById("cart-n"); b.textContent = n; b.parentElement.classList.toggle("has", n > 0); }
 function addToCart(id, size, qty) {
@@ -69,7 +78,7 @@ function addToCart(id, size, qty) {
   saveCart();
 }
 function subtotal() { return cart.reduce((a, l) => { const p = prod(l.id); return a + (p ? p.p * l.qty : 0); }, 0); }
-function shipCost(sub) { const s = SHOP.shipping.find(x => x.id === shipSel); if (!s) return 0; return SHOP.freeShippingFrom > 0 && sub >= SHOP.freeShippingFrom ? 0 : s.p; }
+function shipCost(sub) { const s = SHOP.shipping.find(x => x.id === shipSel); if (!s) return 0; return isFree(s, sub) ? 0 : s.p; }
 
 let toastT;
 function toast(msg, link) {
@@ -151,19 +160,25 @@ function renderCart() {
   });
 
   const ship = document.getElementById("ship"); ship.textContent = "";
-  const sub = subtotal(), free = SHOP.freeShippingFrom > 0 && sub >= SHOP.freeShippingFrom;
-  SHOP.shipping.forEach(s => {
+  const csel = document.getElementById("country"); csel.textContent = "";
+  COUNTRIES.forEach(c => { const o = el("option", null, c[1] ? (lang === "en" ? c[2] : c[1]) : t("f_other")); o.value = c[0]; o.selected = c[0] === country; csel.append(o); });
+  const sub = subtotal(), opts = shipOpts();
+  if (!opts.find(s => s.id === shipSel)) shipSel = opts[0].id;
+  const free = isFree(opts.find(s => s.id === shipSel), sub);
+  opts.forEach(s => {
     const lab = el("label", "opt"); const r = el("input"); r.type = "radio"; r.name = "shipping"; r.value = s.id; r.checked = s.id === shipSel;
     r.onchange = () => { shipSel = s.id; renderCart(); };
-    lab.append(r, el("span", null, s[lang]), el("b", null, s.p === 0 || free ? t("free") : eur(s.p)));
+    lab.append(r, el("span", null, s[lang]), el("b", null, s.p === 0 || isFree(s, sub) ? t("free") : eur(s.p)));
     ship.append(lab);
   });
   const cur = SHOP.shipping.find(s => s.id === shipSel) || {};
   document.getElementById("addr").hidden = !cur.address || cur.relay;
   document.getElementById("relay").hidden = !cur.relay;
+  document.getElementById("other-c").hidden = country !== "ZZ";
   document.getElementById("showpick").hidden = cur.address !== false;
   const fs = document.getElementById("freeship");
-  fs.textContent = SHOP.freeShippingFrom > 0 ? (free ? t("free_ok") : t("free_from").replace("{x}", eur(SHOP.freeShippingFrom))) : "";
+  const anyFree = opts.some(s => s.address && s.free !== false);
+  fs.textContent = SHOP.freeShippingFrom > 0 && anyFree ? (free ? t("free_ok") : t(zoneOf(country) === "fr" ? "free_fr" : "free_from").replace("{x}", eur(SHOP.freeShippingFrom))) : "";
   const sc = shipCost(sub);
   document.getElementById("s-sub").textContent = eur(sub);
   document.getElementById("s-ship").textContent = sc === 0 ? t("free") : eur(sc);
@@ -241,13 +256,15 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
 
 // ---------- commande ----------
 const form = document.getElementById("order");
+document.getElementById("country").addEventListener("change", e => { country = e.target.value; renderCart(); });
 form.addEventListener("submit", async ev => {
   ev.preventDefault();
   const err = document.getElementById("order-err"); err.hidden = true;
   if (!CHECKOUT_API) { window.open(SHOP_URL, "_blank", "noopener"); return; }
   const cur = SHOP.shipping.find(s => s.id === shipSel);
   const need = ["name", "email"];
-  if (cur.address && !cur.relay) need.push("address", "zip", "city", "country");
+  if (cur.address && !cur.relay) need.push("address", "zip", "city");
+  if (cur.address && !cur.relay && country === "ZZ") need.push("country_other");
   if (cur.relay) need.push("relay");
   if (cur.address === false) need.push("show");
   let bad = false;
@@ -258,10 +275,10 @@ form.addEventListener("submit", async ev => {
   const pay = document.getElementById("pay"); pay.disabled = true; pay.textContent = t("o_wait");
   const f = Object.fromEntries(new FormData(form));
   try {
-    const r = await fetch(CHECKOUT_API.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart, shipping: shipSel, back: location.origin + location.pathname }) });
+    const r = await fetch(CHECKOUT_API.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart, shipping: shipSel, country, back: location.origin + location.pathname }) });
     const o = await r.json();
     if (!r.ok || !o.url) throw new Error(o.error || "checkout");
-    const where = cur.relay ? "Point relais : " + f.relay : cur.address ? [f.address, f.zip + " " + f.city, f.country].join("\n") : "Retrait au concert : " + f.show;
+    const where = cur.relay ? "Point relais : " + f.relay : cur.address ? [f.address, f.zip + " " + f.city, (COUNTRIES.find(c => c[0] === country) || [])[1] || f.country_other].join("\n") : "Retrait au concert : " + f.show;
     const recap = o.lines.map(l => `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${l.total} €`).join("\n");
     const body = {
       access_key: FORM_KEY, subject: `Commande ${o.ref} – ${o.total} € – ${f.name}`, from_name: "Site JIRO", replyto: f.email,

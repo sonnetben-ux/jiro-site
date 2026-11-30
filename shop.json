@@ -1,10 +1,13 @@
 {
-  "_lisezmoi": "Catalogue de la boutique. Le site ET le serveur de paiement lisent ce fichier : les prix ici sont ceux qui sont encaissés. p = prix en euros. soldout = tailles épuisées, ex. [\"S\"] ; mettre \"all\" pour tout le produit. Frais de port en euros ; freeShippingFrom = port offert à partir de ce montant d'articles (0 = jamais).",
+  "_lisezmoi": "Catalogue de la boutique. Le site ET le serveur de paiement lisent ce fichier : les prix ici sont ceux qui sont encaissés. p = prix en euros. soldout = tailles épuisées, ex. [\"S\"] ; mettre \"all\" pour tout le produit. Frais de port en euros ; freeShippingFrom = port offert à partir de ce montant d'articles (0 = jamais), sauf options \"free\": false. zone = fr / eu / uk / world (pays dans app.js, COUNTRIES).",
   "freeShippingFrom": 60,
   "shipping": [
-    { "id": "colissimo", "fr": "Colissimo, à domicile", "en": "Colissimo, home delivery", "p": 7, "address": true },
-    { "id": "mondialrelay", "fr": "Mondial Relay, en point relais", "en": "Mondial Relay, pickup point", "p": 5, "address": true, "relay": true },
-    { "id": "concert", "fr": "Retrait à un concert", "en": "Pick up at a show", "p": 0, "address": false }
+    {"id": "colissimo", "fr": "Colissimo, à domicile", "en": "Colissimo, home delivery", "p": 8, "address": true, "zone": "fr"},
+    {"id": "mondialrelay", "fr": "Mondial Relay, en point relais", "en": "Mondial Relay, pickup point", "p": 5, "address": true, "relay": true, "zone": "fr"},
+    {"id": "colissimo-ue", "fr": "Colissimo International, à domicile", "en": "Colissimo International, home delivery", "p": 15, "address": true, "zone": "eu", "free": false},
+    {"id": "colissimo-uk", "fr": "Colissimo International, à domicile", "en": "Colissimo International, home delivery", "p": 19, "address": true, "zone": "uk", "free": false},
+    {"id": "colissimo-monde", "fr": "Colissimo International, à domicile", "en": "Colissimo International, home delivery", "p": 35, "address": true, "zone": "world", "free": false},
+    {"id": "concert", "fr": "Retrait à un concert", "en": "Pick up at a show", "p": 0, "address": false}
   ],
   "products": [
     { "id": "tee-shattering", "fr": "Shattering", "en": "Shattering", "sub": { "fr": "T-shirt noir délavé", "en": "Washed black T-shirt" }, "p": 35,
