@@ -385,3 +385,4 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .promo-msg:empty{display:none}
 .promo-msg.ok{color:#7bd88f}
 .promo-msg.bad{color:var(--brass)}
+.legal .form-model{border:1px solid var(--steel);padding:14px 16px;color:var(--ash)}

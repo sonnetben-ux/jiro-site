@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261202a">
+<link rel="stylesheet" href="style.css?v=20261202b">
 </head>
 <body>
 
@@ -179,6 +179,7 @@
             <p class="promo-msg" id="promo-msg" role="status"></p>
           </div>
           <button class="btn solid pay" type="submit" form="order" id="pay" data-i18n="o_pay">Payer avec SumUp</button>
+          <p class="pp-note"><span data-i18n="o_cgv1">En payant, tu acceptes nos</span> <a href="#cgv" data-i18n="o_cgv2">conditions générales de vente</a>.</p>
           <p class="pp-note" data-i18n="o_note">Tu choisis tout ici, puis tu paies par carte sur la page sécurisée de SumUp. Tu reçois un email de confirmation, on expédie sous une semaine.</p>
         </aside>
       </div>
@@ -248,18 +249,68 @@
     </div>
   </section>
 </div>
+<div class="view" id="v-cgv" hidden>
+  <section class="band" style="border-top:0">
+    <div class="in legal">
+      <h2>Conditions générales de vente</h2>
+      <p>En vigueur au 2 décembre 2026.</p>
+
+      <h3>1. Vendeur</h3>
+      <p>Les articles de la boutique JIRO sont vendus par Telema Productions, SIREN 907 979 512, 28 rue de l'Ancien Château, 92160 Antony, France. Contact : <a href="mailto:telemarecords@gmail.com">telemarecords@gmail.com</a> ou <a class="mail-plain"></a>.</p>
+      <p>Ces conditions s'appliquent à toute commande passée sur www.jiro-official.com par un client consommateur. Passer commande vaut acceptation de ces conditions.</p>
+
+      <h3>2. Articles et prix</h3>
+      <p>Les articles (t-shirts, tote bags, CD…) sont décrits sur leur fiche avec leurs photos, matières et tailles disponibles. Les couleurs peuvent varier légèrement selon l'écran.</p>
+      <p>Les prix sont indiqués en euros, toutes taxes comprises. Les frais de livraison s'ajoutent au prix des articles ; ils sont affichés dans le panier avant le paiement, selon le pays et le mode de livraison choisis. Un code promo, s'il en existe un, s'applique au prix des articles et non à la livraison.</p>
+      <p>Les articles sont vendus dans la limite des stocks disponibles. Si un article commandé n'est finalement plus disponible, nous vous prévenons par email et vous remboursons la somme correspondante sous 14 jours.</p>
+
+      <h3>3. Commande et paiement</h3>
+      <p>Vous composez votre panier sur le site, choisissez la livraison, puis payez par carte bancaire sur la page sécurisée de SumUp. La commande est ferme une fois le paiement accepté ; vous recevez alors une référence de commande (JIRO-…). Vos données bancaires sont traitées uniquement par SumUp et ne passent jamais par ce site.</p>
+
+      <h3>4. Livraison</h3>
+      <p>Nous expédions sous 7 jours après le paiement, en Colissimo (France et international) ou en point relais Mondial Relay (France). Les délais d'acheminement sont ceux du transporteur. Vous pouvez aussi choisir de retirer votre commande gratuitement au stand merch d'un concert de JIRO.</p>
+      <p>Pour les envois hors Union européenne, d'éventuels droits de douane ou taxes d'importation peuvent être demandés à la livraison ; ils restent à la charge du destinataire.</p>
+      <p>Vérifiez votre colis à réception. En cas de colis abîmé ou incomplet, écrivez-nous dans les meilleurs délais avec une photo.</p>
+
+      <h3>5. Droit de rétractation</h3>
+      <p>Vous disposez de 14 jours à compter de la réception de votre commande pour vous rétracter, sans avoir à vous justifier. Pour l'exercer, envoyez-nous une déclaration claire par email (vous pouvez utiliser le modèle ci-dessous), puis renvoyez les articles sous 14 jours à l'adresse que nous vous indiquerons.</p>
+      <p>Les frais de retour sont à votre charge. Les articles doivent être renvoyés neufs, non portés, non lavés, dans leur état d'origine.</p>
+      <p>Nous vous remboursons le prix des articles et les frais de livraison initiaux (sur la base du mode de livraison standard le moins cher) dans les 14 jours suivant votre demande, par le même moyen de paiement. Nous pouvons attendre d'avoir reçu les articles avant de rembourser.</p>
+      <p>Exception prévue par la loi : un CD dont le film de protection a été retiré après la livraison ne peut plus faire l'objet d'une rétractation (article L221-28 du Code de la consommation).</p>
+
+      <h3>6. Échange de taille</h3>
+      <p>Une taille ne convient pas ? Écrivez-nous dans les 14 jours suivant la réception. Renvoyez l'article neuf et non porté (frais de retour à votre charge) ; nous vous expédions la nouvelle taille sans frais de port supplémentaires, sous réserve de stock. Si la taille souhaitée est épuisée, nous vous remboursons comme pour une rétractation.</p>
+
+      <h3>7. Garanties</h3>
+      <p>Tous les articles bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil).</p>
+      <p>Garantie de conformité : vous disposez de 2 ans à compter de la livraison pour agir. Vous pouvez demander la réparation ou le remplacement de l'article, ou à défaut une réduction du prix ou un remboursement. Pendant ces 2 ans, vous n'avez pas à prouver que le défaut existait au moment de la livraison.</p>
+      <p>Garantie des vices cachés : vous disposez de 2 ans à compter de la découverte du défaut pour choisir entre l'annulation de la vente et une réduction du prix.</p>
+
+      <h3>8. Données personnelles</h3>
+      <p>Les informations données lors de la commande (nom, email, téléphone, adresse) servent uniquement à traiter et livrer la commande. Voir les <a href="#mentions">mentions légales</a> pour le détail et pour exercer vos droits.</p>
+
+      <h3>9. Réclamations et litiges</h3>
+      <p>Pour toute question ou réclamation, écrivez à <a href="mailto:telemarecords@gmail.com">telemarecords@gmail.com</a> : nous répondons sous quelques jours.</p>
+      <p>En cas de désaccord persistant, vous pouvez recourir gratuitement à un médiateur de la consommation ; ses coordonnées vous seront communiquées sur simple demande. Ces conditions sont soumises au droit français.</p>
+
+      <h3>Modèle de formulaire de rétractation</h3>
+      <p>À envoyer par email à <a href="mailto:telemarecords@gmail.com">telemarecords@gmail.com</a>, uniquement si vous souhaitez vous rétracter :</p>
+      <p class="form-model">À l'attention de Telema Productions, 28 rue de l'Ancien Château, 92160 Antony.<br>Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous :<br>Référence de commande : …<br>Commandé le : … / reçu le : …<br>Nom : …<br>Adresse : …<br>Date et signature (en cas d'envoi papier) : …</p>
+    </div>
+  </section>
+</div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer>
   <div class="in">
     <img src="img/mono.png" alt="">
-    <nav><a href="#merch" data-i18n="nav_shop">Merch</a><a href="#concerts" data-i18n="nav_shows">Concerts</a><a href="#contact" data-i18n="nav_contact">Contact</a><a href="#mentions" data-i18n="legal">Mentions légales</a></nav>
+    <nav><a href="#merch" data-i18n="nav_shop">Merch</a><a href="#concerts" data-i18n="nav_shows">Concerts</a><a href="#contact" data-i18n="nav_contact">Contact</a><a href="#cgv" data-i18n="cgv">CGV</a><a href="#mentions" data-i18n="legal">Mentions légales</a></nav>
     <span>© <span id="year"></span> JIRO · Telema Productions</span>
   </div>
 </footer>
 
 <script src="data.js?v=20261130a"></script>
-<script src="app.js?v=20261202a"></script>
+<script src="app.js?v=20261202b"></script>
 </body>
 </html>

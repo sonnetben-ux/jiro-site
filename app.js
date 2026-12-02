@@ -13,7 +13,7 @@ const T = {
     s3t: "Pick up at a show", s3: "Order online, collect at the merch stand on show night.",
     write: "Write to the band", c_mail: "Email", c_label: "Label", c_social: "Socials",
     c_text: "Booking, press, a question about an order: write to us here, we answer fast.", c_btn: "Send", f_name2: "Name", f_msg: "Message", c_ok: "Message sent, thank you! We'll get back to you soon.", c_err: "The message could not be sent. Please try again, or email us directly.",
-    legal: "Legal notice",
+    legal: "Legal notice", cgv: "Terms of sale", o_cgv1: "By paying, you accept our", o_cgv2: "terms of sale (in French)",
     tickets: "Tickets", soon: "Coming soon", noshow: "No dates announced yet. Follow us on Instagram to be the first to know.",
     listen_all: "All platforms", details: "Details", fit_model: "Model ", fit_left: "Left ", fit_right: "right ", fit_one: "{h} m, wears {s}", tracks: "tracks", cover_of: "Cover of", onesize: "One size", sizes: "Size", qty: "Quantity",
     add: "Add to cart", added: "Added to cart", view_cart: "View cart", pick_size: "Pick a size first.",
@@ -369,7 +369,7 @@ const ICO = {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Navigation entre pages
-const VIEWS = ["accueil", "concerts", "boutique", "panier", "merci", "contact", "mentions", "produit"];
+const VIEWS = ["accueil", "concerts", "boutique", "panier", "merci", "contact", "mentions", "cgv", "produit"];
 const nav = document.getElementById("nav"), burger = document.getElementById("burger");
 function route() {
   let h = location.hash.slice(1);
