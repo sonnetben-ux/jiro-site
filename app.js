@@ -19,6 +19,7 @@ const T = {
     add: "Add to cart", added: "Added to cart", view_cart: "View cart", pick_size: "Pick a size first.",
     soldout: "Sold out", cart: "Cart", cart_empty: "Your cart is empty.", cart_go: "See the merch", remove: "Remove",
     o_ship: "Delivery", o_you: "Your details", o_sum: "Summary", o_sub: "Items", o_shipc: "Delivery", o_total: "Total",
+    p_label: "Promo code", p_apply: "Apply", p_remove: "Remove", p_ok: "Code {c} applied: −{n}% on items.", p_bad: "This code doesn't work.", p_line: "Code {c} (−{n}%)",
     o_pay: "Pay with SumUp", o_wait: "Opening payment…",
     o_note: "Choose everything here, then pay by card on SumUp's secure page. You get a confirmation email, we ship within a week.",
     free: "Free", free_fr: "Free delivery in France from {x}.", free_from: "Free delivery from {x}.", free_ok: "Delivery is on us.",
@@ -35,6 +36,7 @@ const FR = {
   tickets: "Billets", soon: "Bientôt", noshow: "Pas de date annoncée pour l'instant. Suivez-nous sur Instagram pour l'apprendre en premier.",
   listen_all: "Toutes les plateformes", details: "Détails", fit_model: "Modèle ", fit_left: "À gauche ", fit_right: "à droite ", fit_one: "{h} m, porte du {s}", all_videos: "Toutes les vidéos", official_video: "Clip officiel", tracks: "titres", cover_of: "Pochette de", onesize: "Taille unique", sizes: "Taille", qty: "Quantité",
   add: "Ajouter au panier", added: "Ajouté au panier", view_cart: "Voir le panier", pick_size: "Choisis d'abord une taille.",
+  p_remove: "Retirer", p_ok: "Code {c} appliqué : −{n} % sur les articles.", p_bad: "Ce code ne fonctionne pas.", p_line: "Code {c} (−{n} %)",
   soldout: "Épuisé", remove: "Retirer", o_wait: "Ouverture du paiement…",
   f_other: "Autre pays", free_fr: "Livraison offerte en France dès {x} d'articles.", free: "Offerte", free_from: "Livraison offerte dès {x} d'articles.", free_ok: "La livraison est offerte.",
   c_err: "Le message n'a pas pu partir. Réessaie, ou écris-nous directement par email.",
@@ -77,6 +79,10 @@ function addToCart(id, size, qty) {
   if (l) l.qty = Math.min(20, l.qty + qty); else cart.push({ id, size, qty });
   saveCart();
 }
+// Code promo : liste et remise en % dans shop.json > promos (le serveur de paiement vérifie aussi)
+let promo = "";
+const promoPct = c => (SHOP.promos || {})[String(c || "").trim().toUpperCase()] || 0;
+const discount = sub => promo ? Math.round(sub * promoPct(promo)) / 100 : 0;
 function subtotal() { return cart.reduce((a, l) => { const p = prod(l.id); return a + (p ? p.p * l.qty : 0); }, 0); }
 function shipCost(sub) { const s = SHOP.shipping.find(x => x.id === shipSel); if (!s) return 0; return isFree(s, sub) ? 0 : s.p; }
 
@@ -180,9 +186,18 @@ function renderCart() {
   const anyFree = opts.some(s => s.address && s.free !== false);
   fs.textContent = SHOP.freeShippingFrom > 0 && anyFree ? (free ? t("free_ok") : t(zoneOf(country) === "fr" ? "free_fr" : "free_from").replace("{x}", eur(SHOP.freeShippingFrom))) : "";
   const sc = shipCost(sub);
+  const dis = discount(sub);
   document.getElementById("s-sub").textContent = eur(sub);
+  document.getElementById("s-promo-row").hidden = !dis;
+  if (dis) { document.getElementById("s-promo-lab").textContent = t("p_line").replace("{c}", promo).replace("{n}", promoPct(promo)); document.getElementById("s-promo").textContent = "−" + eur(dis); }
   document.getElementById("s-ship").textContent = sc === 0 ? t("free") : eur(sc);
-  document.getElementById("s-tot").textContent = eur(sub + sc);
+  document.getElementById("s-tot").textContent = eur(sub - dis + sc);
+  const pb = document.getElementById("promo-btn"), pin = document.getElementById("promo-in");
+  pb.textContent = t(promo ? "p_remove" : "p_apply"); pin.disabled = !!promo; if (promo) pin.value = promo;
+  const pm = document.getElementById("promo-msg");
+  if (promo) { pm.textContent = t("p_ok").replace("{c}", promo).replace("{n}", promoPct(promo)); pm.className = "promo-msg ok"; }
+  else if (pm.dataset.bad) { pm.textContent = t("p_bad"); pm.className = "promo-msg bad"; }
+  else pm.textContent = "";
 }
 
 function render() {
@@ -256,6 +271,18 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
 
 // ---------- commande ----------
 const form = document.getElementById("order");
+const promoIn = document.getElementById("promo-in"), promoMsg = document.getElementById("promo-msg");
+function applyPromo() {
+  delete promoMsg.dataset.bad;
+  if (promo) { promo = ""; promoIn.value = ""; renderCart(); promoIn.focus(); return; }
+  const c = promoIn.value.trim().toUpperCase();
+  if (!c) return;
+  if (promoPct(c)) promo = c; else promoMsg.dataset.bad = "1";
+  renderCart();
+}
+document.getElementById("promo-btn").addEventListener("click", applyPromo);
+promoIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyPromo(); } });
+promoIn.addEventListener("input", () => { if (promoMsg.dataset.bad) { delete promoMsg.dataset.bad; promoMsg.textContent = ""; } });
 document.getElementById("country").addEventListener("change", e => { country = e.target.value; renderCart(); });
 form.addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -275,9 +302,11 @@ form.addEventListener("submit", async ev => {
   const pay = document.getElementById("pay"); pay.disabled = true; pay.textContent = t("o_wait");
   const f = Object.fromEntries(new FormData(form));
   try {
-    const r = await fetch(CHECKOUT_API.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart, shipping: shipSel, country, back: location.origin + location.pathname }) });
+    const r = await fetch(CHECKOUT_API.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart, shipping: shipSel, country, promo, back: location.origin + location.pathname }) });
     const o = await r.json();
     if (!r.ok || !o.url) throw new Error(o.error || "checkout");
+    // Sécurité : si le serveur n'a pas appliqué le code, on n'envoie pas le client payer plus que le total affiché.
+    if (promo && !o.promo) throw new Error("promo");
     const where = cur.relay ? "Point relais : " + f.relay : cur.address ? [f.address, f.zip + " " + f.city, (COUNTRIES.find(c => c[0] === country) || [])[1] || f.country_other].join("\n") : "Retrait au concert : " + f.show;
     const recap = o.lines.map(l => `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${l.total} €`).join("\n");
     const body = {
@@ -285,7 +314,7 @@ form.addEventListener("submit", async ev => {
       "Référence": o.ref, "Statut": "Paiement à vérifier dans SumUp (référence ci-dessus)",
       "Client": f.name, "Email": f.email, "Téléphone": f.phone || "-",
       "Livraison": `${o.shipping.name} (${o.shipping.price} €)`, "Adresse": where,
-      "Articles": recap, "Total payé": o.total + " €", "Message": f.note || "-"
+      "Articles": recap, "Code promo": o.promo ? `${o.promo.code} (−${o.promo.pct} %, −${o.promo.amount} €)` : "-", "Total payé": o.total + " €", "Message": f.note || "-"
     };
     if (FORM_KEY) {
       const m = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });

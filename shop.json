@@ -1,6 +1,7 @@
 {
-  "_lisezmoi": "Catalogue de la boutique. Le site ET le serveur de paiement lisent ce fichier : les prix ici sont ceux qui sont encaissés. p = prix en euros. soldout = tailles épuisées, ex. [\"S\"] ; mettre \"all\" pour tout le produit. Frais de port en euros ; freeShippingFrom = port offert à partir de ce montant d'articles (0 = jamais), sauf options \"free\": false. zone = fr / eu / uk / world (pays dans app.js, COUNTRIES).",
+  "_lisezmoi": "Catalogue de la boutique. Le site ET le serveur de paiement lisent ce fichier : les prix ici sont ceux qui sont encaissés. p = prix en euros. soldout = tailles épuisées, ex. [\"S\"] ; mettre \"all\" pour tout le produit. Frais de port en euros ; freeShippingFrom = port offert à partir de ce montant d'articles (0 = jamais), sauf options \"free\": false. zone = fr / eu / uk / world (pays dans app.js, COUNTRIES). promos = codes promo valables et leur remise en % sur les articles (pas sur le port), majuscules ou minuscules acceptées ; enlever une ligne pour désactiver un code.",
   "freeShippingFrom": 60,
+  "promos": {"JIROPHARE": 10},
   "shipping": [
     {"id": "colissimo", "fr": "Colissimo, à domicile", "en": "Colissimo, home delivery", "p": 8, "address": true, "zone": "fr"},
     {"id": "mondialrelay", "fr": "Mondial Relay, en point relais", "en": "Mondial Relay, pickup point", "p": 5, "address": true, "relay": true, "zone": "fr"},

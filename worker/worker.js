@@ -66,13 +66,19 @@ async function checkout(body, env) {
     lines.push({ id: p.id, name: p.fr, size, qty, total: cents / 100 });
   }
 
+  // Code promo (shop.json > promos, en %) : remise sur les articles seulement, pas sur le port.
+  const code = String(body.promo || "").trim().toUpperCase();
+  const pct = code ? Number((shop.promos || {})[code]) || 0 : 0;
+  if (code && !(pct > 0 && pct < 100)) return [{ error: "promo" }, 400];
+  const disCents = Math.round(sub * pct / 100);
+
   const ship = shop.shipping.find(s => s.id === body.shipping);
   if (!ship) return [{ error: "shipping" }, 400];
   // Port offert seulement pour les options sans "free": false (France). Option liée à une zone : le pays doit correspondre.
   if (ship.zone && body.country && ZONES[String(body.country)] !== ship.zone) return [{ error: "shipping_zone" }, 400];
   const free = shop.freeShippingFrom > 0 && ship.free !== false && sub >= shop.freeShippingFrom * 100;
   const shipCents = free ? 0 : Math.round(ship.p * 100);
-  const total = (sub + shipCents) / 100;
+  const total = (sub - disCents + shipCents) / 100;
 
   const d = new Date();
   const ref = "JIRO-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + crypto.randomUUID().slice(0, 5).toUpperCase();
@@ -89,14 +95,14 @@ async function checkout(body, env) {
       amount: total,
       currency: "EUR",
       merchant_code: env.MERCHANT_CODE,
-      description: ("Commande " + ref + " : " + lines.map(l => l.qty + "x " + l.name + (l.size ? " " + l.size : "")).join(", ")).slice(0, 250),
+      description: ("Commande " + ref + " : " + lines.map(l => l.qty + "x " + l.name + (l.size ? " " + l.size : "")).join(", ") + (pct ? " ; code " + code + " -" + pct + "%" : "")).slice(0, 250),
       redirect_url: redirect.toString(),
       hosted_checkout: { enabled: true }
     })
   });
   const c = await r.json().catch(() => ({}));
   if (!r.ok || !c.hosted_checkout_url) return [{ error: "sumup", status: r.status, detail: c }, 502];
-  return [{ url: c.hosted_checkout_url, ref, lines, subtotal: sub / 100, shipping: { id: ship.id, name: ship.fr, price: shipCents / 100 }, total }];
+  return [{ url: c.hosted_checkout_url, ref, lines, subtotal: sub / 100, promo: pct ? { code, pct, amount: disCents / 100 } : null, shipping: { id: ship.id, name: ship.fr, price: shipCents / 100 }, total }];
 }
 
 async function status(ref, env) {

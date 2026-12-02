@@ -375,3 +375,13 @@ button.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed
 .hm2-grid span{position:absolute;left:12px;bottom:12px;font-family:var(--display);font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(14px,1.8vw,22px);background:var(--black);padding:6px 10px;color:var(--bone)}
 @media (max-width:760px){.hero.hm2{height:auto;min-height:0;aspect-ratio:3/4.2}.hm2-sun{width:80vw;top:44%}.hero .hm2-big{font-size:17.5vw;top:22%}.hm2-slide img{width:auto;height:72%}.hm2-slide.wide img{height:auto;width:128%}.hm2-arrow{display:none}.hm2-txt{padding-block:0 24px !important}.hm2-txt .btn{font-size:15px;padding:13px 18px}.hm2-grid{gap:6px}.hm2-grid span{left:6px;bottom:6px;padding:4px 6px;font-size:11px}}
 .order .dest{margin-bottom:10px}.order .dest select{width:100%}
+.promo{display:grid;gap:8px}
+.promo label{color:var(--ash);font-size:14px}
+.promo-row{display:flex;gap:8px}
+.promo-row input{flex:1;min-width:0;text-transform:uppercase}
+.promo-row input:disabled{opacity:.7}
+.promo-row .btn{flex:none}
+.promo-msg{margin:0;font-size:14px}
+.promo-msg:empty{display:none}
+.promo-msg.ok{color:#7bd88f}
+.promo-msg.bad{color:var(--brass)}

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130a">
+<link rel="stylesheet" href="style.css?v=20261202a">
 </head>
 <body>
 
@@ -169,9 +169,15 @@
           <h3 data-i18n="o_sum">Récapitulatif</h3>
           <dl>
             <div><dt data-i18n="o_sub">Articles</dt><dd id="s-sub"></dd></div>
+            <div id="s-promo-row" hidden><dt id="s-promo-lab"></dt><dd id="s-promo"></dd></div>
             <div><dt data-i18n="o_shipc">Livraison</dt><dd id="s-ship"></dd></div>
             <div class="tot"><dt data-i18n="o_total">Total</dt><dd id="s-tot"></dd></div>
           </dl>
+          <div class="promo">
+            <label for="promo-in" data-i18n="p_label">Code promo</label>
+            <div class="promo-row"><input id="promo-in" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" type="button" id="promo-btn" data-i18n="p_apply">Appliquer</button></div>
+            <p class="promo-msg" id="promo-msg" role="status"></p>
+          </div>
           <button class="btn solid pay" type="submit" form="order" id="pay" data-i18n="o_pay">Payer avec SumUp</button>
           <p class="pp-note" data-i18n="o_note">Tu choisis tout ici, puis tu paies par carte sur la page sécurisée de SumUp. Tu reçois un email de confirmation, on expédie sous une semaine.</p>
         </aside>
@@ -254,6 +260,6 @@
 </footer>
 
 <script src="data.js?v=20261130a"></script>
-<script src="app.js?v=20261130a"></script>
+<script src="app.js?v=20261202a"></script>
 </body>
 </html>
