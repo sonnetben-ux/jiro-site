@@ -59,10 +59,12 @@ const BIT_APP_ID = "8396b5e25147fc2cad501f3d4f5debd8";
 // du plus proche au plus lointain.
 // Exemple : { date: "2026-12-12", city: "Paris", venue: "Le Gibus", tickets: "https://..." }
 // Les dates passées disparaissent toutes seules.
-// Dates présentes sur Bandsintown mais à NE PAS afficher sur le site (pas encore annoncées).
+// Dates pas encore annoncées : affichées avec « TBA » à la place du lieu, sans lien billets.
 // Format "AAAA-MM-JJ". Enlever la ligne le jour de l'annonce.
-const HIDDEN_SHOWS = [
+const TBA_SHOWS = [
   "2027-04-03", // We Metal Fest, Le Plan, Ris-Orangis
+  "2027-07-17", // Rotten Rock Fest, Goms
+  "2027-08-28", // Saint Michel'Fest, Saint-Michel
   "2027-10-02", // Just'N'Fest, salle René Valette, Saint-Just
   "2027-10-09"  // Mauges Pit Fest, Saint-Macaire-en-Mauges
 ];

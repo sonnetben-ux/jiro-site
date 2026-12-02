@@ -99,8 +99,9 @@ function upcoming() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const seen = new Set(BIT_SHOWS.map(s => s.date + "|" + s.city.toLowerCase()));
   const all = BIT_SHOWS.concat(SHOWS.filter(s => !seen.has(s.date + "|" + s.city.toLowerCase())));
-  const hide = typeof HIDDEN_SHOWS !== "undefined" ? HIDDEN_SHOWS : [];
-  return all.filter(s => new Date(s.date + "T00:00:00") >= today && !hide.includes(s.date)).sort((a, b) => a.date.localeCompare(b.date));
+  const tba = typeof TBA_SHOWS !== "undefined" ? TBA_SHOWS : [];
+  return all.map(s => tba.includes(s.date) ? { date: s.date, city: "TBA", venue: "", tickets: "" } : s)
+    .filter(s => new Date(s.date + "T00:00:00") >= today).sort((a, b) => a.date.localeCompare(b.date));
 }
 function picImg(src) { const im = document.createElement("img"); im.alt = ""; im.src = src || "img/mono.png"; if (src) im.className = "photo"; im.loading = "lazy"; return im; }
 
