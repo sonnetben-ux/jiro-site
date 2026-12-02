@@ -21,7 +21,7 @@ const T = {
     o_ship: "Delivery", o_you: "Your details", o_sum: "Summary", o_sub: "Items", o_shipc: "Delivery", o_total: "Total",
     p_label: "Promo code", p_apply: "Apply", p_remove: "Remove", p_ok: "Code {c} applied: −{n}% on items.", p_bad: "This code doesn't work.", p_line: "Code {c} (−{n}%)",
     o_pay: "Pay with SumUp", o_wait: "Opening payment…",
-    o_note: "Choose everything here, then pay by card on SumUp's secure page. You get a confirmation email, we ship within a week.",
+    o_note: "Choose everything here, then pay by card on SumUp's secure page. You get a confirmation email, we ship within a week. If that has to take longer (tour, shows…), we'll let you know by email.",
     free: "Free", free_fr: "Free delivery in France from {x}.", free_from: "Free delivery from {x}.", free_ok: "Delivery is on us.",
     f_name: "First and last name", f_email: "Email", f_phone: "Phone (for the courier)", f_addr: "Address", f_zip: "Postcode",
     f_city: "City", f_country: "Country", f_dest: "Ship to", f_other: "Other country", f_relay: "Chosen pickup point (name and town)", f_relay_find: "Find a Mondial Relay pickup point ↗",
